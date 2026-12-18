@@ -29,7 +29,7 @@
     "BONK_VERSION": "dev",
     "BONK_COMMIT": "unknown",
     // Allowed orgs/users for GitHub App installation
-    "ALLOWED_ORGS": ["TeamLunaris"],
+    "ALLOWED_ORGS": ["TeamLunaris", "SolarisJapan"],
   },
   "secrets": {
     "required": ["GITHUB_APP_ID", "GITHUB_APP_PRIVATE_KEY", "GITHUB_WEBHOOK_SECRET"],
