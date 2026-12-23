@@ -220,6 +220,8 @@ describe("GitHub Action preflight prompt", () => {
     },
     { label: "empty object", tokenPermissions: "{}", contents: "write" },
     { label: "unknown keys only", tokenPermissions: '{"actions":"write"}', contents: "read" },
+    { label: "members read only", tokenPermissions: '{"members":"read"}', contents: "write" },
+    { label: "members write only", tokenPermissions: '{"members":"write"}', contents: "read" },
     { label: "unknown preset", tokenPermissions: "CUSTOM", contents: "read" },
     { label: "malformed JSON", tokenPermissions: "{broken", contents: "read" },
   ])(
