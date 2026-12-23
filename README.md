@@ -196,6 +196,12 @@ token_permissions: '{"contents": "read", "pull_requests": "read"}'
 
 Custom objects are merged with the defaults and each permission is clamped to the lower of the two -- callers can reduce permissions but never escalate. Invalid input (unknown presets, bad JSON, unrecognized values) fails closed to `NO_PUSH`.
 
+The one exception is `"members": "read"` (organization members), which no default or preset includes. Add it to a custom object when a step must request a review from a team: without it GitHub drops the team from the request without an error. The GitHub App installation must have the Members (read) permission, or the token exchange fails. Because the object starts from the defaults, set every other key too:
+
+```yaml
+token_permissions: '{"contents": "read", "issues": "read", "pull_requests": "write", "members": "read"}'
+```
+
 #### Failure Comments
 
 When a tracked Bonk run fails, times out, or is cancelled, Bonk posts a comment on the triggering issue or PR (and edits that comment in place if later runs also fail). Automated workflows, such as reviews on every push, can turn this off and rely on the workflow run status instead:

@@ -1049,6 +1049,43 @@ describe("resolvePermissions", () => {
     const NO_PUSH = { contents: "read", issues: "write", pull_requests: "write", metadata: "read" };
     expect(resolvePermissions(42 as any)).toEqual(NO_PUSH);
   });
+
+  // --- members: opt-in only ---
+
+  it("never grants members through defaults or presets", () => {
+    // toEqual ignores undefined keys, so check the key itself.
+    for (const input of [undefined, {}, "NO_PUSH", "WRITE", "NONSENSE", { contents: "read" }]) {
+      expect(resolvePermissions(input as any)).not.toHaveProperty("members");
+    }
+  });
+
+  it("adds members read when a custom object requests it", () => {
+    expect(
+      resolvePermissions({
+        contents: "read",
+        issues: "read",
+        pull_requests: "write",
+        members: "read",
+      }),
+    ).toEqual({
+      contents: "read",
+      issues: "read",
+      pull_requests: "write",
+      metadata: "read",
+      members: "read",
+    });
+  });
+
+  it("falls back to NO_PUSH without members for members write", () => {
+    const result = resolvePermissions({ members: "write" } as any);
+    expect(result).toEqual({
+      contents: "read",
+      issues: "write",
+      pull_requests: "write",
+      metadata: "read",
+    });
+    expect(result).not.toHaveProperty("members");
+  });
 });
 
 // ---------------------------------------------------------------------------

@@ -223,7 +223,13 @@ export type TokenPermissions = {
   issues?: "read" | "write";
   pull_requests?: "read" | "write";
   metadata?: "read";
+  // Organization members: opt-in only, see resolvePermissions().
+  members?: "read";
 };
+
+// The permissions that defaults and presets set; `members` is never one of them.
+type BaseTokenPermissions = Required<Omit<TokenPermissions, "members">>;
+export type ResolvedTokenPermissions = BaseTokenPermissions & Pick<TokenPermissions, "members">;
 
 // Named presets for common permission configurations.
 // Callers pass the preset name as a string instead of constructing a JSON object.
@@ -242,7 +248,7 @@ interface ScopedTokenOptions {
 
 // Default permissions granted to installation tokens.
 // These represent the maximum permissions the exchange endpoint will issue.
-const DEFAULT_TOKEN_PERMISSIONS: Required<TokenPermissions> = {
+const DEFAULT_TOKEN_PERMISSIONS: BaseTokenPermissions = {
   contents: "write",
   issues: "write",
   pull_requests: "write",
@@ -252,7 +258,7 @@ const DEFAULT_TOKEN_PERMISSIONS: Required<TokenPermissions> = {
 // Named presets — each maps to a concrete TokenPermissions object.
 // NO_PUSH: can read repo contents and post comments/reviews, but cannot push.
 // WRITE: full write access (current default behavior).
-const PERMISSION_PRESETS: Record<TokenPermissionPreset, Required<TokenPermissions>> = {
+const PERMISSION_PRESETS: Record<TokenPermissionPreset, BaseTokenPermissions> = {
   NO_PUSH: {
     contents: "read",
     issues: "write",
@@ -272,7 +278,8 @@ const PERMISSION_RANK: Record<string, number> = { read: 0, write: 1 };
 // - Custom object → merged with defaults; each key clamped to min(default, requested)
 // - Unknown preset name → NO_PUSH (fail-closed; no existing callers to protect)
 // - Non-object / array → NO_PUSH (fail-closed against untrusted JSON)
-export function resolvePermissions(requested?: unknown): Required<TokenPermissions> {
+// - `members: "read"` in a custom object → added; nothing else grants it
+export function resolvePermissions(requested?: unknown): ResolvedTokenPermissions {
   if (!requested) return { ...DEFAULT_TOKEN_PERMISSIONS };
 
   // Preset name — fail-closed: unrecognized presets get the most restrictive preset
@@ -288,9 +295,9 @@ export function resolvePermissions(requested?: unknown): Required<TokenPermissio
 
   // Custom object — merge with defaults, downgrade only.
   // If the caller provided keys but none had valid values, fail closed to NO_PUSH.
-  const resolved = { ...DEFAULT_TOKEN_PERMISSIONS };
+  const resolved: ResolvedTokenPermissions = { ...DEFAULT_TOKEN_PERMISSIONS };
   let anyAccepted = false;
-  for (const key of Object.keys(DEFAULT_TOKEN_PERMISSIONS) as (keyof TokenPermissions)[]) {
+  for (const key of Object.keys(DEFAULT_TOKEN_PERMISSIONS) as (keyof BaseTokenPermissions)[]) {
     const requestedValue = requested[key];
     if (requestedValue === undefined) continue;
 
@@ -305,6 +312,16 @@ export function resolvePermissions(requested?: unknown): Required<TokenPermissio
     if (requestedRank <= defaultRank) {
       (resolved as Record<string, string>)[key] = requestedValue;
     }
+  }
+
+  // Requesting a team review needs a token that can see the team; without
+  // `members: read` GitHub drops the team from the request without an error.
+  // Most runs never need it, and an agent token must not get it by default,
+  // so only a caller that asks for it gets it. The installation must also
+  // have the permission, or GitHub refuses to create the token.
+  if (requested.members === "read") {
+    resolved.members = "read";
+    anyAccepted = true;
   }
 
   // Caller provided keys but none were valid — fail closed
@@ -642,7 +659,7 @@ export async function handleGetInstallation(
 // Exchanges a GitHub Actions OIDC token for a GitHub App installation token.
 // Callers may pass a `permissions` field in the request body — either a preset
 // name ("NO_PUSH", "WRITE") or a custom permissions object. Escalation beyond
-// defaults is silently clamped.
+// defaults is silently clamped; `members: "read"` is the only opt-in addition.
 export async function handleExchangeToken(
   env: Env,
   authHeader: string | null,

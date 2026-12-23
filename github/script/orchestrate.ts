@@ -677,9 +677,10 @@ function tokenAllowsContentWrites(requested: unknown): boolean {
 
   const permissions = requested as Record<string, unknown>;
   const knownKeys = ["contents", "issues", "pull_requests", "metadata"];
-  const hasAcceptedValue = knownKeys.some(
-    (key) => permissions[key] === "read" || permissions[key] === "write",
-  );
+  // Mirrors resolvePermissions() in src/oidc.ts, which accepts `members` only as "read".
+  const hasAcceptedValue =
+    permissions.members === "read" ||
+    knownKeys.some((key) => permissions[key] === "read" || permissions[key] === "write");
   if (Object.keys(permissions).length > 0 && !hasAcceptedValue) return false;
   return permissions.contents !== "read";
 }
