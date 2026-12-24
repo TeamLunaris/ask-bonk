@@ -28,7 +28,7 @@ jobs:
         env:
           ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
-          model: anthropic/claude-opus-5-5
+          model: anthropic/claude-sonnet-5-6
           oidc_base_url: "https://bonk.lunaris.sh/auth"
           prompt: |
             Update all dependencies to their latest compatible versions.
