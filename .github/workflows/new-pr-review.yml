@@ -41,9 +41,10 @@ jobs:
         # changes.
         uses: ./github
         env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
-          model: opencode/claude-opus-5-5
+          model: anthropic/claude-opus-5-6
+          oidc_base_url: "https://bonk.lunaris.sh/auth"
           forks: "false"
           permissions: write
           token_permissions: NO_PUSH
