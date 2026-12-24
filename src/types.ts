@@ -3,7 +3,7 @@ import type { EventPayloadMap } from "@flue/github";
 import type { RepoAgent } from "./agent";
 
 // Default model used across the application when no model is specified
-export const DEFAULT_MODEL = "opencode/claude-opus-4-5";
+export const DEFAULT_MODEL = "anthropic/claude-opus-5-6";
 
 // Environment bindings
 export interface Env {

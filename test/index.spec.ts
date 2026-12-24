@@ -204,8 +204,8 @@ describe("Model Configuration", () => {
   it("returns hardcoded default when no DEFAULT_MODEL", () => {
     const env = createMockEnv({ DEFAULT_MODEL: undefined as unknown as string });
     const result = getModel(env);
-    expect(result.providerID).toBe("opencode");
-    expect(result.modelID).toBe("claude-opus-4-5");
+    expect(result.providerID).toBe("anthropic");
+    expect(result.modelID).toBe("claude-opus-5-6");
   });
 
   it("throws on invalid model format without slash", () => {

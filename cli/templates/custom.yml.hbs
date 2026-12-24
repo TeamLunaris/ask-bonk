@@ -29,6 +29,7 @@ jobs:
           {{KEY_NAME}}: ${{ secrets.{{KEY_NAME}} }}
         with:
           model: "{{MODEL}}"
+          oidc_base_url: https://bonk.lunaris.sh/auth
           mentions: "{{MENTIONS}}"
           permissions: {{ACTION_PERMISSIONS}}
 {{TOKEN_PERMISSIONS_INPUT}}

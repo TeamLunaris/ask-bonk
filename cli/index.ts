@@ -30,7 +30,7 @@ import {
 } from "./github";
 
 const GITHUB_APP_URL = "https://github.com/apps/ask-bonk";
-const DEFAULT_MODEL = "opencode/claude-opus-4-5";
+const DEFAULT_MODEL = "anthropic/claude-opus-5-6";
 const BOT_MENTION = "@ask-bonk";
 const BOT_COMMAND = "/bonk";
 
@@ -597,7 +597,7 @@ async function buildPresetWorkflow(
     name,
     filename,
     model,
-    keyName: providerConfig?.keyName || "OPENCODE_API_KEY",
+    keyName: providerConfig?.keyName || "ANTHROPIC_API_KEY",
     events: presetDefaults.events!,
     mentions: presetDefaults.mentions,
     cron,
@@ -762,7 +762,7 @@ async function buildCustomWorkflow(providerConfig?: ProviderConfig): Promise<Wor
     name,
     filename,
     model,
-    keyName: providerConfig?.keyName || "OPENCODE_API_KEY",
+    keyName: providerConfig?.keyName || "ANTHROPIC_API_KEY",
     events,
     mentions,
     prompt,

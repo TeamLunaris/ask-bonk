@@ -32,6 +32,7 @@ jobs:
           {{KEY_NAME}}: ${{ secrets.{{KEY_NAME}} }}
         with:
           model: "{{MODEL}}"
+          oidc_base_url: https://bonk.lunaris.sh/auth
           mentions: "{{MENTIONS}}"
           permissions: {{PERMISSIONS}}
           # opencode_version: "1.2.16"  # Pin to a specific OpenCode version (default: latest)
