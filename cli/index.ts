@@ -29,7 +29,7 @@ import {
   workflowExists,
 } from "./github";
 
-const GITHUB_APP_URL = "https://github.com/apps/ask-bonk";
+const GITHUB_APP_URL = "https://github.com/apps/lunaris-bonk";
 const DEFAULT_MODEL = "anthropic/claude-opus-5-6";
 const BOT_MENTION = "@ask-bonk";
 const BOT_COMMAND = "/bonk";
@@ -72,7 +72,7 @@ const PROVIDERS: Record<ProviderChoice, { name: string; keyName: string; default
   anthropic: {
     name: "Anthropic",
     keyName: "ANTHROPIC_API_KEY",
-    defaultModel: "claude-sonnet-4-20250514",
+    defaultModel: DEFAULT_MODEL,
   },
   openai: {
     name: "OpenAI",
@@ -240,7 +240,7 @@ async function runInstall() {
   const isAppInstalled = await checkAppInstallation(targetRepo);
 
   if (isAppInstalled) {
-    spinner.stop("ask-bonk GitHub App is already installed");
+    spinner.stop("lunaris-bonk GitHub App is already installed");
   } else {
     spinner.stop("GitHub App not installed");
     p.log.info(`Install the app: ${GITHUB_APP_URL}`);
