@@ -25,7 +25,7 @@
     // Account used by the public Analytics Engine-backed /stats endpoint
     "CLOUDFLARE_ACCOUNT_ID": "baab7ce06bd920762c769417436615b6",
     // Default model for OpenCode sessions
-    "DEFAULT_MODEL": "anthropic/claude-opus-5-5",
+    "DEFAULT_MODEL": "anthropic/claude-opus-5-6",
     "BONK_VERSION": "dev",
     "BONK_COMMIT": "unknown",
     // Allowed orgs/users for GitHub App installation

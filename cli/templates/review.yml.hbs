@@ -47,11 +47,12 @@ jobs:
 
       - name: Run Bonk
         if: steps.verify-pr.outputs.exists == 'true'
-        uses: ask-bonk/ask-bonk/github@main
+        uses: TeamLunaris/ask-bonk/github@f6948e9f14533ef9498404007bd40d0baf5fa974
         env:
           {{KEY_NAME}}: ${{ secrets.{{KEY_NAME}} }}
         with:
           model: {{MODEL}}
+          oidc_base_url: https://bonk.lunaris.sh/auth
           mentions: '{{MENTIONS}}'
           permissions: write
           agent: reviewer

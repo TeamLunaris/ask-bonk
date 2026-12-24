@@ -23,11 +23,18 @@ export interface SetupResult {
 
 const BOT_MENTION = "@ask-bonk";
 const BOT_COMMAND = "/bonk";
+const API_KEY_NAME = "ANTHROPIC_API_KEY";
 
 function generateWorkflowContent(): string {
   return workflowTemplate
-    .replace(/\{\{BOT_MENTION\}\}/g, BOT_MENTION)
-    .replace(/\{\{BOT_COMMAND\}\}/g, BOT_COMMAND)
+    .replace(/\{\{NAME\}\}/g, "Bonk")
+    .replace(
+      /\{\{MENTIONS_CHECK\}\}/g,
+      ` && (contains(github.event.comment.body, '${BOT_COMMAND}') || contains(github.event.comment.body, '${BOT_MENTION}'))`,
+    )
+    .replace(/\{\{MENTIONS\}\}/g, `${BOT_COMMAND},${BOT_MENTION}`)
+    .replace(/\{\{PERMISSIONS\}\}/g, "write")
+    .replace(/\{\{KEY_NAME\}\}/g, API_KEY_NAME)
     .replace(/\{\{MODEL\}\}/g, DEFAULT_MODEL);
 }
 
@@ -116,7 +123,7 @@ After merging, ensure the following secret is set in your repository:
 
 1. Go to **Settings** > **Secrets and variables** > **Actions**
 2. Add a new repository secret:
-   - **Name**: \`OPENCODE_API_KEY\`
+   - **Name**: \`${API_KEY_NAME}\`
    - **Value**: Your Anthropic API key (get one at https://console.anthropic.com/)
 
 ## Usage
@@ -154,7 +161,7 @@ Or use the slash command:
       owner,
       repo,
       issueNumber,
-      `I noticed the workflow file is missing. I've created a PR to add it: #${prNumber}\n\nOnce merged and configured with your \`OPENCODE_API_KEY\` secret, mention me again!\n\n${prUrl}`,
+      `I noticed the workflow file is missing. I've created a PR to add it: #${prNumber}\n\nOnce merged and configured with your \`${API_KEY_NAME}\` secret, mention me again!\n\n${prUrl}`,
     );
   } catch (error) {
     workflowLog.errorWithException("workflow_setup_comment_failed", error, {
