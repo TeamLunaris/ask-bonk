@@ -24,12 +24,12 @@ jobs:
       - name: Install dependencies
         run: bun install --frozen-lockfile
 
-      - uses: ask-bonk/ask-bonk/github@main
+      - uses: ./github
         env:
-          OPENCODE_API_KEY: ${{ secrets.OPENCODE_API_KEY }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
         with:
-          model: opencode/claude-sonnet-4-6
-          oidc_base_url: "https://ask-bonk.cloudflare-exponent.workers.dev/auth"
+          model: anthropic/claude-opus-5-5
+          oidc_base_url: "https://bonk.lunaris.sh/auth"
           prompt: |
             Update all dependencies to their latest compatible versions.
 
