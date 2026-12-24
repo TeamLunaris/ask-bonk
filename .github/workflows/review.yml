@@ -51,7 +51,7 @@ jobs:
           # local/interactive sessions keep their normal permission prompts.
           OPENCODE_CONFIG_CONTENT: '{"permission":"allow"}'
         with:
-          model: anthropic/claude-opus-5-5
+          model: anthropic/claude-opus-5-6
           oidc_base_url: "https://bonk.lunaris.sh/auth"
           mentions: "/review"
           permissions: write
